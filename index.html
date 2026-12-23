@@ -257,12 +257,12 @@ const T=[
 // 타워별 설치 상한: 공격 효율, 범위/제어, 경제력, 버프 중첩을 고려한 개별 밸런스
 T.push({id:'echo_lens',name:'메아리 렌즈',g:4,price:9200,cost:1150,dmg:48,rate:1.25,range:3.8,c:'#8ee7ff',fx:{},desc:'4번째 공격마다 표적 주변에 직전 공격의 메아리를 남겨 추가 피해를 줍니다. 적이 몰릴수록 강해지는 파동형 타워.'});
 T.push(
-{id:'scout_beacon',name:'정찰 망루',g:3,price:0,tree:1,cost:420,dmg:0,rate:0,range:3.4,c:'#67d8e8',fx:{},aura:1,buff:{g:.5,hd:1},desc:'주변 타워의 사거리를 늘리고 히든 적을 감지하게 한다. 스킬 트리 정찰의 길 보상.'},
-{id:'alchemist',name:'연금 증류탑',g:3,price:0,tree:1,cost:460,dmg:22,rate:1.1,range:3.2,c:'#d79aff',fx:{splash:1.1,dot:[18,3]},desc:'연금 약제를 폭발시켜 주변 적에게 지속 피해를 남긴다. 스킬 트리 연구의 길 보상.'},
-{id:'supply_fort',name:'보급 지휘소',g:3,price:0,tree:1,cost:500,dmg:0,rate:0,range:3.2,c:'#f0a85c',fx:{},aura:1,buff:{d:.16,r:.1},desc:'주변 타워의 공격력과 발사속도를 함께 높인다. 스킬 트리 전술 보급의 길 보상.'},
-{id:'frost_resonator',name:'빙결 공명탑',g:3,price:0,tree:1,cost:480,dmg:24,rate:1.25,range:3.5,c:'#8ceaff',fx:{slow:[.45,2],chain:2},desc:'냉기 파동이 적을 둔화시키고 주변 표적으로 튕긴다. 스킬 트리 냉기 공명의 길 보상.'},
-{id:'rift_cannon',name:'균열 포격탑',g:4,price:0,tree:1,cost:680,dmg:88,rate:.7,range:4.2,c:'#b18aff',fx:{pierce:1,splash:.8},desc:'공간 균열을 관통하는 탄환으로 일렬의 적을 공격한다. 스킬 트리 차원 균열의 길 보상.'},
-{id:'guardian_golem',name:'수호 골렘',g:3,price:0,tree:1,cost:560,dmg:95,rate:.65,range:2.8,c:'#9eb4a4',fx:{splash:1.2,boss:.25},desc:'느리지만 묵직한 일격으로 주변 적과 보스에게 큰 피해를 준다. 스킬 트리 골렘 수호의 길 보상.'}
+{id:'scout_beacon',name:'정찰 망루',g:3,price:0,cost:420,dmg:0,rate:0,range:3.4,c:'#67d8e8',fx:{},aura:1,buff:{g:.5,hd:1},desc:'주변 타워의 사거리를 늘리고 히든 적을 감지하게 한다. 스킬 트리 정찰의 길 보상.'},
+{id:'alchemist',name:'연금 증류탑',g:3,price:0,cost:460,dmg:22,rate:1.1,range:3.2,c:'#d79aff',fx:{splash:1.1,dot:[18,3]},desc:'연금 약제를 폭발시켜 주변 적에게 지속 피해를 남긴다. 스킬 트리 연구의 길 보상.'},
+{id:'supply_fort',name:'보급 지휘소',g:3,price:0,cost:500,dmg:0,rate:0,range:3.2,c:'#f0a85c',fx:{},aura:1,buff:{d:.16,r:.1},desc:'주변 타워의 공격력과 발사속도를 함께 높인다. 스킬 트리 전술 보급의 길 보상.'},
+{id:'frost_resonator',name:'빙결 공명탑',g:3,price:0,cost:480,dmg:24,rate:1.25,range:3.5,c:'#8ceaff',fx:{slow:[.45,2],chain:2},desc:'냉기 파동이 적을 둔화시키고 주변 표적으로 튕긴다. 스킬 트리 냉기 공명의 길 보상.'},
+{id:'rift_cannon',name:'균열 포격탑',g:4,price:0,cost:680,dmg:88,rate:.7,range:4.2,c:'#b18aff',fx:{pierce:1,splash:.8},desc:'공간 균열을 관통하는 탄환으로 일렬의 적을 공격한다. 스킬 트리 차원 균열의 길 보상.'},
+{id:'guardian_golem',name:'수호 골렘',g:3,price:0,cost:560,dmg:95,rate:.65,range:2.8,c:'#9eb4a4',fx:{splash:1.2,boss:.25},desc:'느리지만 묵직한 일격으로 주변 적과 보스에게 큰 피해를 준다. 스킬 트리 골렘 수호의 길 보상.'}
 );
 const TOWER_LIMITS={echo_lens:2,scout_beacon:2,alchemist:3,supply_fort:2,frost_resonator:3,rift_cannon:2,guardian_golem:2,tesla:5,mortar:3,laser:4,inferno:4,gravity:3,assassin:3,sun:2,chrono:2,dragon:1,storm:3,void:2,phoenix:2,blizzard:3,toxin:2,railgun:1,banner:5,totem:4,beacon:4,warlord:3,oracle:2,aurora:2,magma:1,math:3,ten_lessons:2,mine:6,bank:3,reaper:1,singular:1,doom:1,tshot:3,tgale:2,tvault:2,tward:3,tarcane:2,twinbow:4,cryoarc:3,plague:2,rift:1,nova:1,phantom:1,volcano:1,glacier:2,firepit:5,barracks:7,archery:6,revolver:5,rifle:4,shotgun:4,rime:4,hail:3,ember:4,flare:2,spark:4,coil:3,capacitor:2,spore:4,miasma:2,tempest:1,absol:2,stormking:2,blight:2,gunner:3,cowboy:3,repeater:3,evo_mortar:3,evo_banner:3,evo_arrow:4,evo_cannon:3,evo_frost:3,evo_tesla:2,dj:3,bounty:4,echo:3,evo_sniper:2,evo_gatling:2,evo_poison:2,abyss:1,acid:4,fieldrepair:3,signal:3,eclipse:1};
 T.forEach(t=>{if(TOWER_LIMITS[t.id])t.lim=TOWER_LIMITS[t.id]});
@@ -385,13 +385,13 @@ if(f.ramp)f.ramp*=1+k;if(f.cor)f.cor=[Math.min(.4,f.cor[0]*(1+k)),f.cor[1]*(1+k/
 return{dm:d.dmg*(1+pv(m.d||0))*(s.d+(has?0:k*.6)),rate:d.rate*(1+pv(m.r||0))*s.r,range:d.range+pv(m.g||0)+s.g,fx:f,k,u:s.u,buff:(m.buff||d.buff)&&bf2(m.buff||d.buff,s,k),eco:d.eco&&{g:d.eco.g*(s.d+k*.6),i:d.eco.i||0,cap:d.eco.cap||0},repair:d.repair&&d.repair*(1+pv(m.d||0))*(s.d+k*.6)}}
 // 적: hp=체력배율, spd=속도(px/초), gold=처치 보상 기본값, sz=크기
 const EN={
-slime:{hp:1,spd:50,gold:1,sz:26,svg:"<ellipse cx='16' cy='28' rx='11' ry='2.5' fill='#000' opacity='.2'/><path d='M4 25C3 12 10 5 16 5s13 7 12 20c0 2-3 3-12 3S4 27 4 25Z' fill='#5fd16a' stroke='#2b8a3a' stroke-width='1.5'/><path d='M9 12c1-3 4-5 6-5' stroke='#fff' stroke-width='2' stroke-linecap='round' opacity='.6' fill='none'/><circle cx='12' cy='18' r='3' fill='#fff'/><circle cx='20' cy='18' r='3' fill='#fff'/><circle cx='12.8' cy='18.5' r='1.5' fill='#1b2130'/><circle cx='20.8' cy='18.5' r='1.5' fill='#1b2130'/><path d='M13 23h6' stroke='#1b2130' stroke-width='1.5' fill='none' stroke-linecap='round'/>"},
+slime:{hp:1,spd:50,gold:1,sz:26,svg:"<ellipse cx='16' cy='28' rx='11' ry='2.5' fill='#000' opacity='.2'/><path d='M4 25C3 12 10 5 16 5s13 7 12 20c0 2-3 3-12 3S4 27 4 25Z' fill='#5fd16a' stroke='#2b8a3a' stroke-width='1.5'/><path d='M9 12c1-3 4-5 6-5' stroke='#fff' stroke-width='2' stroke-linecap='round' opacity='.6' fill='none'/><circle cx='12' cy='18' r='3' fill='#fff'/><circle cx='20' cy='18' r='3' fill='#fff'/><circle cx='12.8' cy='18.5' r='1.5' fill='#1b2130'/><circle cx='20.8' cy='18.5' r='1.5' fill='#1b2130'/><path d='M13 23q3 2 6 0' stroke='#1b2130' stroke-width='1.5' fill='none' stroke-linecap='round'/>"},
 bat:{hp:.6,spd:90,gold:1,sz:24,svg:"<path d='M16 14C13 7 6 5 2 9c2 2 2 5 1 8 3-2 6-1 8 2 1-2 3-4 5-5Z' fill='#a74fd6' stroke='#5b2a80' stroke-width='1.2'/><path d='M16 14c3-7 10-9 14-5-2 2-2 5-1 8-3-2-6-1-8 2-1-2-3-4-5-5Z' fill='#a74fd6' stroke='#5b2a80' stroke-width='1.2'/><ellipse cx='16' cy='18' rx='5.5' ry='7' fill='#7d36a8' stroke='#5b2a80' stroke-width='1.2'/><path d='M12 12l1-5 3 3 3-3 1 5z' fill='#7d36a8'/><circle cx='13.7' cy='17' r='1.8' fill='#ffe14d'/><circle cx='18.3' cy='17' r='1.8' fill='#ffe14d'/><path d='M14 21.5l1 2 1-2 1 2 1-2' stroke='#fff' stroke-width='1' fill='none'/>"},
 golem:{hp:3,spd:32,gold:4,sz:30,svg:"<path d='M6 28l-1-14 5-8h12l5 8-1 14z' fill='#8d8478' stroke='#4a443c' stroke-width='1.5'/><path d='M10 8l3 5h6l3-5' fill='#a39a8c'/><path d='M8 16l4 3M24 20l-4 3' stroke='#4a443c' stroke-width='1.2'/><rect x='10' y='14' width='4.5' height='3.5' rx='1' fill='#ffd34d'/><rect x='17.5' y='14' width='4.5' height='3.5' rx='1' fill='#ffd34d'/><path d='M12 23h8' stroke='#4a443c' stroke-width='2' stroke-linecap='round'/>"},
 boss:{hp:14,spd:28,gold:20,sz:40,svg:"<path d='M7 9L4 2l7 4M25 9l3-7-7 4' fill='#2a1a2e'/><path d='M16 4c8 0 13 6 13 13 0 7-5 12-13 12S3 24 3 17C3 10 8 4 16 4Z' fill='#c0392b' stroke='#5a1710' stroke-width='1.5'/><path d='M7 13l7 3M25 13l-7 3' stroke='#2a0d0a' stroke-width='2.5' stroke-linecap='round'/><circle cx='11' cy='17' r='3' fill='#ffe14d'/><circle cx='21' cy='17' r='3' fill='#ffe14d'/><circle cx='11' cy='17' r='1.2' fill='#000'/><circle cx='21' cy='17' r='1.2' fill='#000'/><path d='M10 24l2-3 2 3 2-3 2 3 2-3 2 3' fill='#fff' stroke='#2a0d0a' stroke-width='1'/>"}};
 // 적 이름/특성: armor=받는 피해 감소율, stun=N초마다 무작위 타워 정지, regen=초당 체력 회복 비율
-const ENX={slime:{name:'슬라임',tr:{}},bat:{name:'박쥐',tr:{stun:5}},golem:{name:'골렘',tr:{armor:.3}},troll:{name:'트롤',hp:2,spd:40,gold:3,sz:30,tr:{regen:.04},svg:"<path d='M5 27c-2-9 1-20 11-20s13 11 11 20z' fill='#3fb3a8' stroke='#1d6b64' stroke-width='1.5'/><path d='M7 12L4 7l6 2M25 12l3-5-6 2' fill='#2a8a82'/><circle cx='12' cy='16' r='3' fill='#fff'/><circle cx='20' cy='16' r='3' fill='#fff'/><circle cx='12.5' cy='16.5' r='1.4' fill='#1b2130'/><circle cx='20.5' cy='16.5' r='1.4' fill='#1b2130'/><path d='M11 22h10' stroke='#1d3b38' stroke-width='1.8' fill='none' stroke-linecap='round'/><path d='M12 22v2M20 22v2' stroke='#fff' stroke-width='1.5'/>"},wyvern:{name:'와이번',hp:1.4,spd:70,gold:2,sz:30,tr:{air:1},svg:"<path d='M16 12C10 4 3 4 1 9c3 0 5 2 6 5-2 0-4 1-5 3 4 0 7 1 9 3Z' fill='#d9822b' stroke='#7a4210' stroke-width='1.2'/><path d='M16 12c6-8 13-8 15-3-3 0-5 2-6 5 2 0 4 1 5 3-4 0-7 1-9 3Z' fill='#d9822b' stroke='#7a4210' stroke-width='1.2'/><ellipse cx='16' cy='19' rx='4.5' ry='7' fill='#b8631a' stroke='#7a4210' stroke-width='1.2'/><circle cx='14.5' cy='15' r='1.3' fill='#fff'/><circle cx='17.5' cy='15' r='1.3' fill='#fff'/><path d='M16 26l-3 4M16 26l3 4' stroke='#7a4210' stroke-width='1.5'/>"},
-wraith:{name:'망령',hp:1.2,spd:55,gold:2,sz:28,tr:{hid:1},svg:"<path d='M6 28V14C6 7 10 3 16 3s10 4 10 11v14l-3-3-3 3-4-3-4 3-3-3z' fill='#cfd8ff' stroke='#6b78c8' stroke-width='1.5'/><circle cx='12' cy='14' r='2.5' fill='#2a2f5a'/><circle cx='20' cy='14' r='2.5' fill='#2a2f5a'/><path d='M13 20h6' stroke='#2a2f5a' stroke-width='1.5' fill='none'/>"},
+const ENX={slime:{name:'슬라임',tr:{}},bat:{name:'박쥐',tr:{stun:5}},golem:{name:'골렘',tr:{armor:.3}},troll:{name:'트롤',hp:2,spd:40,gold:3,sz:30,tr:{regen:.04},svg:"<path d='M5 27c-2-9 1-20 11-20s13 11 11 20z' fill='#3fb3a8' stroke='#1d6b64' stroke-width='1.5'/><path d='M7 12L4 7l6 2M25 12l3-5-6 2' fill='#2a8a82'/><circle cx='12' cy='16' r='3' fill='#fff'/><circle cx='20' cy='16' r='3' fill='#fff'/><circle cx='12.5' cy='16.5' r='1.4' fill='#1b2130'/><circle cx='20.5' cy='16.5' r='1.4' fill='#1b2130'/><path d='M11 22q5 3 10 0' stroke='#1d3b38' stroke-width='1.8' fill='none' stroke-linecap='round'/><path d='M12 22v2M20 22v2' stroke='#fff' stroke-width='1.5'/>"},wyvern:{name:'와이번',hp:1.4,spd:70,gold:2,sz:30,tr:{air:1},svg:"<path d='M16 12C10 4 3 4 1 9c3 0 5 2 6 5-2 0-4 1-5 3 4 0 7 1 9 3Z' fill='#d9822b' stroke='#7a4210' stroke-width='1.2'/><path d='M16 12c6-8 13-8 15-3-3 0-5 2-6 5 2 0 4 1 5 3-4 0-7 1-9 3Z' fill='#d9822b' stroke='#7a4210' stroke-width='1.2'/><ellipse cx='16' cy='19' rx='4.5' ry='7' fill='#b8631a' stroke='#7a4210' stroke-width='1.2'/><circle cx='14.5' cy='15' r='1.3' fill='#fff'/><circle cx='17.5' cy='15' r='1.3' fill='#fff'/><path d='M16 26l-3 4M16 26l3 4' stroke='#7a4210' stroke-width='1.5'/>"},
+wraith:{name:'망령',hp:1.2,spd:55,gold:2,sz:28,tr:{hid:1},svg:"<path d='M6 28V14C6 7 10 3 16 3s10 4 10 11v14l-3-3-3 3-4-3-4 3-3-3z' fill='#cfd8ff' stroke='#6b78c8' stroke-width='1.5'/><circle cx='12' cy='14' r='2.5' fill='#2a2f5a'/><circle cx='20' cy='14' r='2.5' fill='#2a2f5a'/><path d='M13 20q3 2 6 0' stroke='#2a2f5a' stroke-width='1.5' fill='none'/>"},
 ghost:{name:'유령',hp:.7,spd:62,gold:2,sz:26,tr:{evade:.3},svg:"<path d='M6 28V14C6 6 11 3 16 3s10 3 10 11v14l-4-3-3 3-3-3-3 3-3-3z' fill='#cfe9ff' stroke='#7aa6d0' stroke-width='1.5'/><circle cx='12' cy='13' r='2' fill='#1b2130'/><circle cx='20' cy='13' r='2' fill='#1b2130'/>"},
 knight:{name:'갑옷 병사',hp:2.2,spd:36,gold:3,sz:28,tr:{armor:.4},svg:"<rect x='7' y='10' width='18' height='18' rx='4' fill='#8a93a6' stroke='#4a5266' stroke-width='1.5'/><path d='M9 10V6h14v4' fill='#aab3c6' stroke='#4a5266' stroke-width='1.5'/><rect x='11' y='13' width='10' height='3' fill='#1b2130'/>"},
 rogue:{name:'도적',hp:.9,spd:105,gold:2,sz:24,tr:{evade:.2,rush:.5},svg:"<circle cx='16' cy='12' r='7' fill='#d9a066' stroke='#6a4a2a' stroke-width='1.5'/><path d='M8 11h16v4H8z' fill='#33384a'/><path d='M9 20h14l2 8H7z' fill='#4a5266' stroke='#2a2f3f' stroke-width='1.5'/>"},
@@ -413,7 +413,7 @@ for(const [i,[id,name,hp,spd,gold,tr,color]] of exclusiveData.entries()){
     `<path d='M11 5q5-5 10 0' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round' opacity='.7'/>`,
     `<circle cx='8' cy='10' r='2' fill='#fff' opacity='.65'/><circle cx='24' cy='10' r='2' fill='#fff' opacity='.65'/>`
   ];
-  ENX[id]={name,hp,spd,gold,sz:34,tr,svg:`<ellipse cx='16' cy='30' rx='10' ry='2' fill='#000' opacity='.14'/><g fill='${color}' stroke='#35445b' stroke-width='1.5' stroke-linejoin='round'>${bodies[i%3]}</g>${accents[i%3]}<ellipse cx='11.5' cy='17' rx='1.5' ry='2' fill='#253044'/><ellipse cx='20.5' cy='17' rx='1.5' ry='2' fill='#253044'/><path d='M13 22h6' fill='none' stroke='#35445b' stroke-width='1.4' stroke-linecap='round'/><circle cx='8.5' cy='21' r='2' fill='#ffb4b4' opacity='.5'/><circle cx='23.5' cy='21' r='2' fill='#ffb4b4' opacity='.5'/>`};
+  ENX[id]={name,hp,spd,gold,sz:34,tr,svg:`<ellipse cx='16' cy='30' rx='10' ry='2' fill='#000' opacity='.14'/><g fill='${color}' stroke='#35445b' stroke-width='1.5' stroke-linejoin='round'>${bodies[i%3]}</g>${accents[i%3]}<ellipse cx='11.5' cy='17' rx='1.5' ry='2' fill='#253044'/><ellipse cx='20.5' cy='17' rx='1.5' ry='2' fill='#253044'/><path d='M13 22q3 3 6 0' fill='none' stroke='#35445b' stroke-width='1.4' stroke-linecap='round'/><circle cx='8.5' cy='21' r='2' fill='#ffb4b4' opacity='.5'/><circle cx='23.5' cy='21' r='2' fill='#ffb4b4' opacity='.5'/>`};
 }
 for(const k in ENX)EN[k]=Object.assign(EN[k]||{},ENX[k]);const isBossKey=k=>k=='boss'||k=='warden'||k=='lich';
 // 웨이브 구성 / 체력 공식 (보스는 10웨이브마다 등장)
@@ -470,15 +470,6 @@ totem:"<path d='M18 53V13L32 6L46 13V53Z' fill='$c' stroke='#fff' stroke-width='
 warlord:"<path d='M9 49L13 18L24 28L32 9L40 28L51 18L55 49Z' fill='$c' stroke='#fff' stroke-width='2.5' stroke-linejoin='round'/><path d='M17 42V32L24 35L32 20L40 35L47 32V42Z' fill='#242a36' stroke='#ffe58a' stroke-width='2'/><path d='M25 49v6M39 49v6M22 56h20' stroke='#e5e8ef' stroke-width='2.5'/><circle cx='32' cy='37' r='3' fill='#ff645e'/>",
 plague:"<circle cx='32' cy='32' r='22' fill='$c' stroke='#fff' stroke-width='2.5'/><circle cx='32' cy='32' r='5' fill='#24302a' stroke='#eaff9a' stroke-width='2'/><path d='M32 27V14Q41 15 42 23L36 30M37 34L48 40Q43 48 35 44L34 37M28 36L17 42Q13 34 20 28L29 30' fill='#eaff9a' stroke='#fff' stroke-width='1.5' stroke-linejoin='round'/><circle cx='32' cy='32' r='2' fill='#fff'/>",
 eclipse:"<circle cx='32' cy='32' r='24' fill='#171428' stroke='$c' stroke-width='4'/><circle cx='32' cy='32' r='16' fill='#38224f' stroke='#fff' stroke-width='2'/><path d='M32 6L37 22L54 14L42 28L59 32L42 37L53 51L37 42L32 58L27 42L11 51L22 37L5 32L22 28L11 14L27 22Z' fill='$c' stroke='#fff4b0' stroke-width='1.5'/><circle cx='32' cy='32' r='9' fill='#171428' stroke='#fff' stroke-width='2'/><circle cx='32' cy='32' r='4' fill='#fff1a3'/>"
-,tshot:"<path d='M13 52V25L32 9L51 25V52Z' fill='$c' stroke='#fff' stroke-width='2.5' stroke-linejoin='round'/><path d='M22 25L32 17L42 25V32H22Z' fill='#27303d' stroke='#ffe4a3' stroke-width='2'/><path d='M32 19V5M27 11L32 5L37 11' stroke='#fff' stroke-width='2.5' stroke-linecap='round'/><circle cx='32' cy='35' r='5' fill='#ffcf5a' stroke='#fff' stroke-width='1.5'/>",
-tgale:"<path d='M8 47H56L50 54H14Z' fill='#3a4352' stroke='#fff' stroke-width='2'/><g fill='$c' stroke='#fff' stroke-width='2'><rect x='13' y='16' width='8' height='29' rx='3'/><rect x='28' y='9' width='8' height='36' rx='3'/><rect x='43' y='16' width='8' height='29' rx='3'/></g><path d='M17 11L17 5M32 5V1M47 11L47 5' stroke='#ffe58a' stroke-width='2.5' stroke-linecap='round'/>",
-acid:"<path d='M12 52L18 20H46L52 52Z' fill='$c' stroke='#fff' stroke-width='2.5'/><path d='M22 20V12H42V20M25 12V7H39V12' fill='#29313d' stroke='#fff' stroke-width='2'/><path d='M22 32H42M24 40H40' stroke='#eaffc0' stroke-width='3' stroke-linecap='round'/><circle cx='32' cy='28' r='4' fill='#eaffc0'/>",
-scout_beacon:"<path d='M23 56L27 25H37L41 56Z' fill='$c' stroke='#fff' stroke-width='2.5'/><path d='M20 25L32 8L44 25Z' fill='#27313e' stroke='#fff' stroke-width='2'/><circle cx='32' cy='19' r='5' fill='#ffe98a' stroke='#fff' stroke-width='1.5'/><path d='M14 12L8 7M50 12L56 7M32 5V1M13 30H5M51 30H59' stroke='#bff7ff' stroke-width='2.5' stroke-linecap='round'/>",
-alchemist:"<path d='M25 8H39V18L49 46Q52 54 43 56H21Q12 54 15 46L25 18Z' fill='$c' stroke='#fff' stroke-width='2.5' stroke-linejoin='round'/><path d='M22 39H42L47 49Q47 53 41 53H23Q17 53 18 49Z' fill='#72e8c0' stroke='#eaffff' stroke-width='1.5'/><path d='M25 8H39M27 18H37' stroke='#fff' stroke-width='3' stroke-linecap='round'/><circle cx='28' cy='43' r='2' fill='#fff'/><circle cx='38' cy='48' r='2.5' fill='#eaff8a'/>",
-supply_fort:"<path d='M7 54V23L17 14L27 23V54Z' fill='$c' stroke='#fff' stroke-width='2'/><path d='M37 54V23L47 14L57 23V54Z' fill='$c' stroke='#fff' stroke-width='2'/><path d='M17 14V7H47V14M27 54V35H37V54' fill='#29313d' stroke='#fff' stroke-width='2'/><path d='M11 31H23M41 31H53M32 7V1' stroke='#ffe58a' stroke-width='2.5' stroke-linecap='round'/>",
-frost_resonator:"<path d='M32 5L38 20L54 14L45 29L59 36L42 39L44 56L32 44L20 56L22 39L5 36L19 29L10 14L26 20Z' fill='$c' stroke='#fff' stroke-width='2' stroke-linejoin='round'/><path d='M32 15V49M16 24L48 42M48 24L16 42' stroke='#eaffff' stroke-width='2.5' stroke-linecap='round'/><circle cx='32' cy='32' r='6' fill='#fff' stroke='#8ceaff' stroke-width='2'/>",
-rift_cannon:"<path d='M8 48L21 35L18 27L32 8L46 27L43 35L56 48L32 57Z' fill='$c' stroke='#fff' stroke-width='2.5' stroke-linejoin='round'/><path d='M23 38L32 20L41 38L32 48Z' fill='#242039' stroke='#e8dfff' stroke-width='2'/><path d='M32 25L28 34H35L31 43' fill='none' stroke='#fff' stroke-width='2.5' stroke-linecap='round'/>",
-guardian_golem:"<path d='M10 19L19 8L27 14H37L45 8L54 19L50 49L40 57H24L14 49Z' fill='$c' stroke='#fff' stroke-width='2.5' stroke-linejoin='round'/><path d='M18 27L27 23L32 28L37 23L46 27L43 40L32 47L21 40Z' fill='#303b38' stroke='#dce9df' stroke-width='2'/><path d='M24 32L28 35M40 32L36 35M27 42H37' stroke='#ffe58a' stroke-width='2.5' stroke-linecap='round'/><path d='M9 35L4 43M55 35L60 43' stroke='#dce9df' stroke-width='4' stroke-linecap='round'/>"
 };
 
 /* ===== 공용 유틸 ===== */
@@ -532,7 +523,7 @@ function sd(){const t=TD(SS.id),own=SV.own.includes(t.id),eq=SV.lo.includes(t.id
 $('sm').innerHTML=`<div><b style='font-size:20px'>${t.name}</b> <span style='color:${g[1]}'>${g[0]}</span><br><small>역할군 ${roleBadge(t)} · 강점: ${roleTxt(t)[0]} · 약점: ${roleTxt(t)[1]}</small></div><img src='${tUri(t)}' style='filter:drop-shadow(0 0 22px ${g[1]})'><div class=row>${own?`<button disabled>보유 중</button><button class=pri ${!eq&&SV.lo.length>=MAXSLOT?'disabled':''} onclick="eqp('${t.id}')">${eq?'장착 해제':'로드아웃에 장착'}</button>`:`<button class=pri ${(t.gem?(SV.gem|0)<t.gem:SV.coin<t.price)?'disabled':''} onclick="buy('${t.id}')">${t.gem?'해금 ('+t.gem+' 젬)':'구매 ('+t.price+' 코인)'}</button>`}</div>`;
 $('sr').innerHTML=`<h3 style='margin-top:0'>능력치</h3>`+[['공격력',t.aura||!t.dmg?'-':t.dmg],['발사속도',rt(t.rate)],['DPS (초당 피해)',t.dmg?Math.round(t.dmg*t.rate):'-'],['사거리',t.range+' 칸'],['설치 비용',t.cost+' 골드'],['설치 제한',t.lim?`최대 ${t.lim}기 설치 가능`:'제한 없음'],['기믹',gim(t)]].map(([a,b])=>`<p style='margin:6px 0'><small>${ic(IK[a])}${a}</small><br><b>${b}</b></p>`).join('')+`<p><b>역할군 ${roleBadge(t)}</b><br><small>강점: ${roleTxt(t)[0]}<br>약점: ${roleTxt(t)[1]}</small></p><p>${kw(t.desc)}</p>`;
 document.querySelectorAll('.cn').forEach(e=>e.textContent=SV.coin)}
-function buy(id){const t=TD(id);if(!t||t.tree||SV.own.includes(id))return;if(t.gem){if((SV.gem|0)<t.gem)return;SV.gem-=t.gem}else{if(SV.coin<t.price)return;SV.coin-=t.price}SV.own.push(id);if(SV.lo.length<MAXSLOT)SV.lo.push(id);save();document.querySelectorAll('.gn').forEach(e=>e.textContent=SV.gem|0);sl();sd()}
+function buy(id){const t=TD(id);if(SV.own.includes(id))return;if(t.gem){if((SV.gem|0)<t.gem)return;SV.gem-=t.gem}else{if(SV.coin<t.price)return;SV.coin-=t.price}SV.own.push(id);if(SV.lo.length<MAXSLOT)SV.lo.push(id);save();document.querySelectorAll('.gn').forEach(e=>e.textContent=SV.gem|0);sl();sd()}
 
 /* ===== 설정 / 스킨 / 배경 ===== */
 const MU={},bgSet=m=>{$('bg').style.backgroundImage=`url('${MU[m.n]||(MU[m.n]=uri(mapSVG(m)))}')`};
@@ -583,89 +574,14 @@ function commandRate(){return G.cmd>0?1.2:1}
 function commandKill(){if(!G.tm.combo||G.cmdCd>0)return;if(G.comboN===0||G.clk-G.comboStart>3.5){G.comboStart=G.clk;G.comboN=1}else G.comboN++;if(G.comboN>=Math.max(3,5-G.tm.comboReq)){G.comboN=0;G.comboStart=-99;G.cmd=3+G.tm.comboDur;G.cmdCd=12;if(G.tm.comboSlow)G.en.forEach(e=>{if(e.hp>0&&!e.boss){const q=e.slow&&e.slow[1]>0?e.slow:[1,0];e.slow=[Math.min(q[0],.8),Math.max(q[1],1)]}});G.tw.forEach(t=>G.fx.push({a:[t.x,t.y],r:46,c:'#ff75c3',l:.4,m:.4}))}}
 function treeBuy(id){if(TV.moved)return;const n=TREE.flatMap(b=>b.nodes).find(x=>x.id==id);if(!n||SV.tr[id]||(n.req&&!SV.tr[n.req])||(SV.sp|0)<n.cost)return;SV.sp-=n.cost;SV.tr[id]=1;if(n.tower&&!SV.own.includes(n.tower)){SV.own.push(n.tower);if(SV.lo.length<MAXSLOT)SV.lo.push(n.tower)}save();openTree()}
 function treeReset(el){if(!el.dataset.c){el.dataset.c=1;el.textContent='한 번 더 누르면 초기화 (500 코인)';return}if(SV.coin<500){el.textContent='코인이 부족합니다 (500 필요)';return}let sp=0;TREE.forEach(b=>b.nodes.forEach(n=>{if(SV.tr[n.id]){sp+=n.cost;if(n.tower){SV.own=SV.own.filter(i=>i!=n.tower);SV.lo=SV.lo.filter(i=>i!=n.tower)}}}));SV.coin-=500;SV.sp=(SV.sp|0)+sp;SV.tr={};save();openTree()}
-function openTree(){
- show('tree');
- const flat=TREE.flatMap(b=>b.nodes.map(n=>({...n,branch:b})));
- const byId=Object.fromEntries(flat.map(n=>[n.id,n]));
- const pos={},branchAngle={},siblings={};
- const cx=1500,cy=1500,step=220;
- const primary=TREE.filter(b=>Number.isFinite(b.dir));
- const secondary=TREE.filter(b=>!Number.isFinite(b.dir));
- const placePrimary=b=>{
-  const a=b.dir*Math.PI/180,ux=Math.cos(a),uy=Math.sin(a),px=-uy,py=ux;
-  branchAngle[b.n]=a;
-  b.nodes.forEach(n=>{
-   const radius=230+(Number(n.c)||0)*step;
-   const side=(Number(n.r)||0)*105-52;
-   pos[n.id]={x:cx+ux*radius+px*side,y:cy+uy*radius+py*side};
-  });
- };
- primary.forEach(placePrimary);
- const fan=[-58,58,-112,112,-158,158,180,0];
- secondary.forEach(b=>{
-  const first=b.nodes[0],parentId=first&&(first.anchor||first.req),parent=pos[parentId];
-  if(!parent){return}
-  const key=parentId,slot=siblings[key]||0;siblings[key]=slot+1;
-  const parentNode=byId[parentId],base=branchAngle[parentNode?.branch.n]??Math.atan2(parent.y-cy,parent.x-cx);
-  const a=base+(fan[slot%fan.length]*Math.PI/180),ux=Math.cos(a),uy=Math.sin(a);
-  branchAngle[b.n]=a;
-  b.nodes.forEach((n,i)=>{
-   const p=i===0?parent:pos[n.req||b.nodes[i-1].id];
-   if(p)pos[n.id]={x:p.x+ux*step,y:p.y+uy*step};
-  });
- });
- const w=3000,h=3000,nodeW=190,nodeH=112;
- const nodeMarkup=flat.filter(n=>pos[n.id]).map(n=>{
-  const p=pos[n.id],got=!!SV.tr[n.id],ok=!got&&(!n.req||!!SV.tr[n.req]);
-  const tw=n.tower?TD(n.tower):null;
-  const title=n.tw?TD(n.tw).name+' 전용 강화':n.tower?tw.name:n.n;
-  const detail=n.tower?tw.desc:n.txt;
-  const icon=n.tower?`<img src='${tUri(tw)}' alt='' style='width:38px;height:38px;object-fit:contain;flex:0 0 38px'>`:'';
-  const req=n.req?(byId[n.req]?.n||n.req):'시작 노드';
-  return `<div class="tree-node ${got?'got':ok?'ready':'locked'}" style="left:${p.x-nodeW/2}px;top:${p.y-nodeH/2}px;--branch:${n.branch.c}">
-   <button onclick="treeBuy('${n.id}')" ${got||!ok?'disabled':''}>
-    ${icon}<span class="tree-copy"><b>${title}</b><small>${detail||''}</small><small class="tree-req">선행: ${req}</small></span>
-    <b class="tree-cost">${got?'해금':n.cost+' 코인'}</b>
-   </button>
-  </div>`;
- }).join('');
- const edges=flat.filter(n=>n.req&&pos[n.id]&&pos[n.req]).map(n=>{
-  const a=pos[n.req],b=pos[n.id],owned=!!SV.tr[n.id];
-  return `<path d="M ${a.x} ${a.y} L ${b.x} ${b.y}" class="${owned?'owned':''}" stroke="${n.branch.c}"/>`;
- }).join('');
- const labels=TREE.map(b=>{
-  const n=b.nodes.find(x=>pos[x.id]);if(!n)return '';
-  const p=pos[n.id],a=branchAngle[b.n]||0;
-  const x=p.x+Math.cos(a)*105,y=p.y+Math.sin(a)*105;
-  return `<text x="${x}" y="${y}" fill="${b.c}" text-anchor="middle">${b.n}</text>`;
- }).join('');
- $('tree').innerHTML=`<style>
- #tree .tree-viewport{height:min(72vh,760px);overflow:auto;border:1px solid var(--ln);border-radius:14px;background:radial-gradient(circle at center,#ffffff0a 1px,transparent 1.5px);background-size:28px 28px}
- #tree .tree-stage{position:relative;width:${w}px;height:${h}px}
- #tree .tree-links{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
- #tree .tree-links path{fill:none;stroke-width:4;stroke-linecap:round;opacity:.48}
- #tree .tree-links path.owned{stroke-width:6;opacity:.95}
- #tree .tree-links text{font-size:23px;font-weight:800;paint-order:stroke;stroke:#151923;stroke-width:6px;stroke-linejoin:round}
- #tree .tree-node{position:absolute;width:${nodeW}px;min-height:${nodeH}px;box-sizing:border-box;border:1px solid var(--ln);border-left:5px solid var(--branch);border-radius:12px;background:var(--panel,#2228);overflow:hidden;z-index:1;box-shadow:0 5px 18px #0005}
- #tree .tree-node button{display:flex;align-items:center;gap:8px;width:100%;min-height:${nodeH}px;padding:9px;text-align:left;background:transparent;color:inherit;border:0}
- #tree .tree-copy{display:block;min-width:0;flex:1}
- #tree .tree-copy b{display:block;font-size:12px;line-height:1.3}
- #tree .tree-copy small{display:block;font-size:10px;line-height:1.3;opacity:.8;margin-top:4px;overflow-wrap:anywhere}
- #tree .tree-copy .tree-req{opacity:.58}
- #tree .tree-cost{font-size:10px;white-space:nowrap}
- #tree .tree-node.ready{box-shadow:0 0 0 2px var(--branch),0 5px 18px #0005}
- #tree .tree-node.got{background:#2e9d7040}
- #tree .tree-node.locked{opacity:.56}
- #tree .tree-node button:disabled{cursor:default;opacity:1}
- @media(max-width:600px){#tree .tree-viewport{height:68vh}}
- </style>
- <div class="row"><button onclick="toMenu()">← 메뉴</button><h2 style="margin:0">스킬 트리</h2><span class="chip2">${ICO.tcoin} 트리코인 <b>${SV.sp|0}</b></span><button onclick="treeReset(this)">초기화 (500 코인)</button></div>
- <p><small>중앙에서 각 계열로 뻗는 방사형 트리야. 선행 노드를 해금하면 연결된 다음 노드를 구매할 수 있어. 화면을 스크롤해 전체 트리를 둘러봐.</small></p>
- <div class="tree-viewport"><div class="tree-stage"><svg class="tree-links" viewBox="0 0 ${w} ${h}" aria-hidden="true">${edges}${labels}</svg>${nodeMarkup}</div></div>
- <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:12px"><span>🟢 해금 완료</span><span>🟡 구매 가능</span><span>🔒 선행 조건 필요</span></div>`;
- const viewport=$('tree').querySelector('.tree-viewport');
- requestAnimationFrame(()=>{viewport.scrollLeft=(viewport.scrollWidth-viewport.clientWidth)/2;viewport.scrollTop=(viewport.scrollHeight-viewport.clientHeight)/2;});
-}
+function openTree(){show('tree');const W2=1700,all=[],pos={root:[850,850]};TREE.forEach((b,bi)=>b.nodes.forEach(n=>{n.b=b;pos[n.id]=n.anchor&&pos[n.anchor]?[pos[n.anchor][0]+n.dx,pos[n.anchor][1]+n.dy]:TP(bi,n);all.push(n)}));
+const adj={};all.forEach(n=>{const q=n.req||'root';(adj[q]=adj[q]||[]).push(n.id);(adj[n.id]=adj[n.id]||[]).push(q)});
+const dist={root:0};all.forEach(n=>{if(SV.tr[n.id])dist[n.id]=0});let fr=Object.keys(dist);while(fr.length){const nx=[];fr.forEach(a=>(adj[a]||[]).forEach(b=>{if(dist[b]==null){dist[b]=dist[a]+1;nx.push(b)}}));fr=nx}
+const vw=Math.min(innerWidth,1000)-32,vh=Math.round(innerHeight*.7);if(TV.x==null){TV.x=vw/2-850*TV.s;TV.y=vh/2-850*TV.s}let ln='',nd='';
+all.forEach(n=>{const[x,y]=pos[n.id],[px,py]=pos[n.req||'root'],got=SV.tr[n.id],ok=!got&&(!n.req||SV.tr[n.req]),hide=dist[n.id]>=3&&!ok,col=hide?'#888':n.b.c,cls=`tn ${n.tower?'rd':n.tw?'mn':''} ${got?'on':''} ${hide?'fog':ok?'':'off'}`,tw=n.tower&&TD(n.tower),tip=hide?'':n.tower?`${tw.name}: ${tw.desc}`:n.tw?`${TD(n.tw).name} 전용 강화: ${n.txt}`:n.txt;
+ln+=`<line x1='${px}' y1='${py}' x2='${x}' y2='${y}' stroke='${col}' stroke-width='${got?7:3}' opacity='${hide?.25:got?1:.5}' stroke-linecap='round'/>`;
+nd+=`<button class='${cls}' tabindex='-1' onpointerdown="event.preventDefault();event.stopPropagation()" style='left:${x}px;top:${y}px;border-color:${col}'${tip?` data-tip='${tip}'`:''} onclick="treeBuy('${n.id}')">${hide?'?':n.tower?`<img class=ri src='${tUri(tw)}'>`:`<span>${n.txt}</span>`}<small>${hide?'':got?'해금':n.cost}</small></button>`});
+$('tree').innerHTML=`<div class=row><button onclick=toMenu()>← 메뉴</button><h2 style='margin:0'>스킬 트리</h2><span class=chip2>${ICO.tcoin}트리코인 <b>${SV.sp|0}</b></span><button onclick=treeReset(this)>초기화 (500 코인)</button><button onclick=tz(1.15)>＋</button><button onclick=tz(.87)>－</button><button onclick="TV.x=null;TV.s=.9;openTree()">맞춤</button></div><p><small>게임을 마치면 트리코인을 얻습니다. 가운데에서 뻗는 길과 기존 가지에서 갈라지는 보조 경로를 따라 노드를 해금하세요. 드래그로 이동하고 휠 또는 +/- 버튼으로 확대·축소할 수 있습니다. 해금 가능한 노드는 항상 표시되며, 3칸 이상 떨어진 잠긴 노드는 내용이 가려집니다. 초기화하면 사용한 트리코인을 모두 돌려받습니다.</small></p><div class=tvp id=tvp style='width:${vw}px;height:${vh}px'><div class=tbd id=tbd style='width:${W2}px;height:${W2}px;transform:translate(${TV.x}px,${TV.y}px) scale(${TV.s})'><svg class=tl viewBox='0 0 ${W2} ${W2}'>${ln}</svg><button class='tn rt on' style='left:850px;top:850px'>${ICO.gim}</button>${nd}</div></div>`;tvBind()}
 /* ===== 도감 ===== */
 let DX='t',DXS='';
 const dexTabs=()=>{const own=id=>SV.own.includes(id),nm={t:'타워',v:'진화 타워',e:'적',f:'합체 타워',d:'난이도'},cnt=[['t',T.filter(t=>!t.fuse&&!t.evo&&own(t.id)).length,T.filter(t=>!t.fuse&&!t.evo).length],['v',T.filter(t=>t.evo&&own(t.id)).length,T.filter(t=>t.evo).length],['e',Object.keys(SV.dx.e).length,Object.keys(EN).length],['f',Object.keys(SV.dx.f).length,FUSE.length],['d',DIFFS.filter((d,i)=>SV.clr[i]).length,DIFFS.length]];return cnt.map(([k,a,b])=>`<button class='${DX==k?'on':''}' onclick="DX='${k}';DXS='';openDex()">${nm[k]} ${a}/${b}</button>`).join('')};
