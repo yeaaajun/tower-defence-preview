@@ -585,39 +585,86 @@ function treeBuy(id){if(TV.moved)return;const n=TREE.flatMap(b=>b.nodes).find(x=
 function treeReset(el){if(!el.dataset.c){el.dataset.c=1;el.textContent='한 번 더 누르면 초기화 (500 코인)';return}if(SV.coin<500){el.textContent='코인이 부족합니다 (500 필요)';return}let sp=0;TREE.forEach(b=>b.nodes.forEach(n=>{if(SV.tr[n.id]){sp+=n.cost;if(n.tower){SV.own=SV.own.filter(i=>i!=n.tower);SV.lo=SV.lo.filter(i=>i!=n.tower)}}}));SV.coin-=500;SV.sp=(SV.sp|0)+sp;SV.tr={};save();openTree()}
 function openTree(){
  show('tree');
- const byId=Object.fromEntries(TREE.flatMap(b=>b.nodes.map(n=>[n.id,n])));
- const cards=TREE.map(b=>{
-  const nodes=b.nodes.map(n=>{
-   const got=!!SV.tr[n.id],ok=!got&&(!n.req||!!SV.tr[n.req]),req=n.req?(byId[n.req]?.n||n.req):'시작 노드';
-   const tw=n.tower?TD(n.tower):null;
-   const title=n.tw?TD(n.tw).name+' 전용 강화':n.tower?tw.name:n.n;
-   const detail=n.tower?tw.desc:n.txt;
-   const icon=n.tower?`<img src='${tUri(tw)}' alt='' style='width:48px;height:48px;object-fit:contain;flex:0 0 48px'>`:'';
-   return `<div class="tree-node ${got?'got':ok?'ready':'locked'}" style="border-left:4px solid ${b.c}">
-    <button onclick="treeBuy('${n.id}')" ${got||!ok?'disabled':''} style="display:flex;align-items:center;gap:10px;width:100%;padding:10px;text-align:left;background:transparent;color:inherit;border:0">
-     ${icon}<span style="display:block;min-width:0;flex:1"><b style="display:block">${title}</b><small style="display:block;opacity:.82;margin-top:4px">${detail}</small><small style="display:block;opacity:.65;margin-top:4px">선행: ${req}</small></span>
-     <b style="white-space:nowrap;font-size:12px">${got?'해금':n.cost+' 코인'}</b>
-    </button>
-   </div>`;
-  }).join('');
-  return `<section class="tree-branch" style="--branch:${b.c}">
-   <h3 style="margin:0 0 10px;color:${b.c}">${b.n}</h3>
-   <div style="display:grid;gap:8px">${nodes}</div>
-  </section>`;
+ const flat=TREE.flatMap(b=>b.nodes.map(n=>({...n,branch:b})));
+ const byId=Object.fromEntries(flat.map(n=>[n.id,n]));
+ const pos={},branchAngle={},siblings={};
+ const cx=1500,cy=1500,step=220;
+ const primary=TREE.filter(b=>Number.isFinite(b.dir));
+ const secondary=TREE.filter(b=>!Number.isFinite(b.dir));
+ const placePrimary=b=>{
+  const a=b.dir*Math.PI/180,ux=Math.cos(a),uy=Math.sin(a),px=-uy,py=ux;
+  branchAngle[b.n]=a;
+  b.nodes.forEach(n=>{
+   const radius=230+(Number(n.c)||0)*step;
+   const side=(Number(n.r)||0)*105-52;
+   pos[n.id]={x:cx+ux*radius+px*side,y:cy+uy*radius+py*side};
+  });
+ };
+ primary.forEach(placePrimary);
+ const fan=[-58,58,-112,112,-158,158,180,0];
+ secondary.forEach(b=>{
+  const first=b.nodes[0],parentId=first&&(first.anchor||first.req),parent=pos[parentId];
+  if(!parent){return}
+  const key=parentId,slot=siblings[key]||0;siblings[key]=slot+1;
+  const parentNode=byId[parentId],base=branchAngle[parentNode?.branch.n]??Math.atan2(parent.y-cy,parent.x-cx);
+  const a=base+(fan[slot%fan.length]*Math.PI/180),ux=Math.cos(a),uy=Math.sin(a);
+  branchAngle[b.n]=a;
+  b.nodes.forEach((n,i)=>{
+   const p=i===0?parent:pos[n.req||b.nodes[i-1].id];
+   if(p)pos[n.id]={x:p.x+ux*step,y:p.y+uy*step};
+  });
+ });
+ const w=3000,h=3000,nodeW=190,nodeH=112;
+ const nodeMarkup=flat.filter(n=>pos[n.id]).map(n=>{
+  const p=pos[n.id],got=!!SV.tr[n.id],ok=!got&&(!n.req||!!SV.tr[n.req]);
+  const tw=n.tower?TD(n.tower):null;
+  const title=n.tw?TD(n.tw).name+' 전용 강화':n.tower?tw.name:n.n;
+  const detail=n.tower?tw.desc:n.txt;
+  const icon=n.tower?`<img src='${tUri(tw)}' alt='' style='width:38px;height:38px;object-fit:contain;flex:0 0 38px'>`:'';
+  const req=n.req?(byId[n.req]?.n||n.req):'시작 노드';
+  return `<div class="tree-node ${got?'got':ok?'ready':'locked'}" style="left:${p.x-nodeW/2}px;top:${p.y-nodeH/2}px;--branch:${n.branch.c}">
+   <button onclick="treeBuy('${n.id}')" ${got||!ok?'disabled':''}>
+    ${icon}<span class="tree-copy"><b>${title}</b><small>${detail||''}</small><small class="tree-req">선행: ${req}</small></span>
+    <b class="tree-cost">${got?'해금':n.cost+' 코인'}</b>
+   </button>
+  </div>`;
+ }).join('');
+ const edges=flat.filter(n=>n.req&&pos[n.id]&&pos[n.req]).map(n=>{
+  const a=pos[n.req],b=pos[n.id],owned=!!SV.tr[n.id];
+  return `<path d="M ${a.x} ${a.y} L ${b.x} ${b.y}" class="${owned?'owned':''}" stroke="${n.branch.c}"/>`;
+ }).join('');
+ const labels=TREE.map(b=>{
+  const n=b.nodes.find(x=>pos[x.id]);if(!n)return '';
+  const p=pos[n.id],a=branchAngle[b.n]||0;
+  const x=p.x+Math.cos(a)*105,y=p.y+Math.sin(a)*105;
+  return `<text x="${x}" y="${y}" fill="${b.c}" text-anchor="middle">${b.n}</text>`;
  }).join('');
  $('tree').innerHTML=`<style>
- #tree .tree-layout{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px;align-items:start}
- #tree .tree-branch{min-width:0;padding:14px;border:1px solid var(--ln);border-top:4px solid var(--branch);border-radius:14px;background:#0002}
- #tree .tree-node{min-width:0;border:1px solid var(--ln);border-radius:10px;background:var(--panel,#2228);overflow:hidden}
- #tree .tree-node.ready{box-shadow:inset 0 0 0 1px var(--branch)}
- #tree .tree-node.got{background:#2e9d7030}
- #tree .tree-node.locked{opacity:.58}
+ #tree .tree-viewport{height:min(72vh,760px);overflow:auto;border:1px solid var(--ln);border-radius:14px;background:radial-gradient(circle at center,#ffffff0a 1px,transparent 1.5px);background-size:28px 28px}
+ #tree .tree-stage{position:relative;width:${w}px;height:${h}px}
+ #tree .tree-links{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+ #tree .tree-links path{fill:none;stroke-width:4;stroke-linecap:round;opacity:.48}
+ #tree .tree-links path.owned{stroke-width:6;opacity:.95}
+ #tree .tree-links text{font-size:23px;font-weight:800;paint-order:stroke;stroke:#151923;stroke-width:6px;stroke-linejoin:round}
+ #tree .tree-node{position:absolute;width:${nodeW}px;min-height:${nodeH}px;box-sizing:border-box;border:1px solid var(--ln);border-left:5px solid var(--branch);border-radius:12px;background:var(--panel,#2228);overflow:hidden;z-index:1;box-shadow:0 5px 18px #0005}
+ #tree .tree-node button{display:flex;align-items:center;gap:8px;width:100%;min-height:${nodeH}px;padding:9px;text-align:left;background:transparent;color:inherit;border:0}
+ #tree .tree-copy{display:block;min-width:0;flex:1}
+ #tree .tree-copy b{display:block;font-size:12px;line-height:1.3}
+ #tree .tree-copy small{display:block;font-size:10px;line-height:1.3;opacity:.8;margin-top:4px;overflow-wrap:anywhere}
+ #tree .tree-copy .tree-req{opacity:.58}
+ #tree .tree-cost{font-size:10px;white-space:nowrap}
+ #tree .tree-node.ready{box-shadow:0 0 0 2px var(--branch),0 5px 18px #0005}
+ #tree .tree-node.got{background:#2e9d7040}
+ #tree .tree-node.locked{opacity:.56}
  #tree .tree-node button:disabled{cursor:default;opacity:1}
- #tree .tree-node small{overflow-wrap:anywhere}
+ @media(max-width:600px){#tree .tree-viewport{height:68vh}}
  </style>
  <div class="row"><button onclick="toMenu()">← 메뉴</button><h2 style="margin:0">스킬 트리</h2><span class="chip2">${ICO.tcoin} 트리코인 <b>${SV.sp|0}</b></span><button onclick="treeReset(this)">초기화 (500 코인)</button></div>
- <p><small>각 길은 독립된 패널로 정리돼 있어. 노드의 선행 조건을 확인하고 순서대로 해금해. 타워 노드는 전용 타워를 해금하고, 전용 강화는 해당 타워의 성능을 높여.</small></p>
- <div class="tree-layout">${cards}</div>`;
+ <p><small>중앙에서 각 계열로 뻗는 방사형 트리야. 선행 노드를 해금하면 연결된 다음 노드를 구매할 수 있어. 화면을 스크롤해 전체 트리를 둘러봐.</small></p>
+ <div class="tree-viewport"><div class="tree-stage"><svg class="tree-links" viewBox="0 0 ${w} ${h}" aria-hidden="true">${edges}${labels}</svg>${nodeMarkup}</div></div>
+ <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:12px"><span>🟢 해금 완료</span><span>🟡 구매 가능</span><span>🔒 선행 조건 필요</span></div>`;
+ const viewport=$('tree').querySelector('.tree-viewport');
+ requestAnimationFrame(()=>{viewport.scrollLeft=(viewport.scrollWidth-viewport.clientWidth)/2;viewport.scrollTop=(viewport.scrollHeight-viewport.clientHeight)/2;});
 }
 /* ===== 도감 ===== */
 let DX='t',DXS='';
