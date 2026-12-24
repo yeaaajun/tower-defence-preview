@@ -299,6 +299,59 @@ html[data-motion=reduce] *,html[data-motion=reduce] *::before,html[data-motion=r
   #shop .mid img{width:min(150px,100%);max-height:34%;object-fit:contain}
 }
 
+
+/* Landscape battlefield-first layout: battlefield, vertical loadout, tower info. */
+@media (max-width:900px) and (orientation:landscape) and (max-height:650px){
+  #game .gm{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) 76px minmax(190px, min(25vw,260px))!important;
+    grid-template-rows:minmax(0,1fr)!important;
+    gap:7px!important;
+    height:calc(100dvh - 54px)!important;
+    min-height:0!important;
+    align-items:stretch!important;
+  }
+  #game .gm>div:first-child{display:contents!important}
+  #game .cw{
+    grid-column:1!important;grid-row:1!important;
+    min-width:0!important;min-height:0!important;
+    width:100%!important;height:100%!important;
+    display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  }
+  #game #cv{
+    width:100%!important;height:auto!important;
+    max-width:100%!important;max-height:100%!important;
+    aspect-ratio:8/5!important;margin:0!important;object-fit:contain!important;
+  }
+  #game #bar{
+    grid-column:2!important;grid-row:1!important;
+    display:flex!important;flex-direction:column!important;
+    flex-wrap:nowrap!important;align-items:stretch!important;
+    width:76px!important;height:100%!important;min-width:0!important;
+    flex:0 0 76px!important;gap:5px!important;padding:2px 3px!important;
+    overflow-x:hidden!important;overflow-y:auto!important;
+    scroll-snap-type:y proximity!important;
+  }
+  #game #bar>.card{
+    flex:0 0 66px!important;width:100%!important;min-width:0!important;
+    min-height:0!important;padding:2px!important;
+    display:flex!important;flex-direction:column!important;
+    justify-content:center!important;gap:1px!important;
+    font-size:9px!important;line-height:1.1!important;
+    scroll-snap-align:start!important;
+  }
+  #game #bar>.card img{width:34px!important;height:34px!important}
+  #game #bar>.card small{font-size:8px!important;line-height:1.05!important}
+  #game #inf{
+    grid-column:3!important;grid-row:1!important;
+    width:100%!important;height:100%!important;
+    min-width:0!important;min-height:0!important;max-height:100%!important;
+    overflow-x:hidden!important;overflow-y:auto!important;
+    padding:7px!important;font-size:11px!important;
+  }
+  #game #inf h3{font-size:15px!important}
+  #game #inf button{min-height:28px!important;padding:4px 6px!important;font-size:10px!important}
+}
 </style></head><body>
 <div id="menu" class="scr"><div id="season-banner" class="hide" role="status" aria-live="polite"></div><svg class="lg" viewBox="0 0 64 64"><path d="M6 56V22h9v6h7v-6h6v-8h8v8h6v6h7v-6h9v34Z" fill="#9fb0d0" stroke="#2b3550" stroke-width="3" stroke-linejoin="round"/><path d="M26 56V42a6 6 0 0 1 12 0v14Z" fill="#232a36"/><path d="M32 14V3l11 4-11 4" fill="#ff5a5a"/></svg><h1>타워 디펜스</h1><p class="chip"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#ffc233" stroke="#b4750a" stroke-width="2"/><path d="M12 7v10M9 10h6" stroke="#b4750a" stroke-width="2"/></svg>보유 코인 <b class="cn"></b></p><p class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l7 6-7 12L5 9z" fill="#b04dff" stroke="#5a1a99" stroke-width="1.5" stroke-linejoin="round"/></svg>젬 <b class="gn"></b></p>
 <div class="mgrid"><button class="mb1" onclick="openSetup()"><svg class="mi" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z" fill="currentColor" stroke="none"/></svg>게임 시작</button><button class="mb2" onclick="openShop()"><svg class="mi" viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.5a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 1.9-1.4L21 9H7"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg>상점</button><button class="mb3" onclick="openLoad()"><svg class="mi" viewBox="0 0 24 24"><path d="M5 7h14l1 14H4L5 7Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2M8 12h8"/></svg>로드아웃</button><button class="mb11" onclick="openSkins()"><svg class="mi" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.4-3.4 1.7 1.7 0 0 1 1.2-2.9H18a3 3 0 0 0 3-3c0-4.8-4-8.7-9-8.7Z"/><circle cx="7.5" cy="10" r="1" fill="currentColor"/><circle cx="11" cy="6.8" r="1" fill="currentColor"/><circle cx="16" cy="8" r="1" fill="currentColor"/></svg>스킨</button><button class="mb8" onclick="openAch()"><svg class="mi" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 13v5m-4 2h8"/></svg>도전과제</button><button class="mb7" onclick="openDex()"><svg class="mi" viewBox="0 0 24 24"><path d="M3.5 5.5A2.5 2.5 0 0 1 6 3h5.4v16H6a2.5 2.5 0 0 0-2.5 2.5v-16Z"/><path d="M20.5 5.5A2.5 2.5 0 0 0 18 3h-5.4v16H18a2.5 2.5 0 0 1 2.5 2.5v-16Z"/><path d="M6 7h3.2M6 10h3.2m5.6-3H18m-3.2 3H18"/></svg>도감</button><button class="mb6" onclick="openTree()"><svg class="mi" viewBox="0 0 24 24"><path d="M12 21V8m0 4-6-5m6 2 6-5M7 7l-2-4m2 4 4-2m6-3-1 5m1-5 4 1"/><circle cx="12" cy="6" r="2"/><circle cx="5" cy="3" r="1.5"/><circle cx="20" cy="4" r="1.5"/></svg>스킬 트리</button><button class="mb5" onclick="openSs()"><svg class="mi" viewBox="0 0 24 24"><path d="M20 4C11 4 5 7 5 14a6 6 0 0 0 6 6c7 0 9-7 9-16Z"/><path d="M4 21c3-6 7-9 12-12"/></svg>시즌</button><button class="mb9" onclick="openEnd()"><svg class="mi" viewBox="0 0 24 24"><path d="M12 3 21 8v8l-9 5-9-5V8l9-5Z"/><path d="m8 12 2.5 2.5L16 9"/></svg>심연 원정</button><button class="mb10" onclick="openChallenges()"><svg class="mi" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>도전 센터</button><button class="mb4" onclick="openSet()"><svg class="mi" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M19.14 12.94c.04-.31.06-.62.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.3 7.3 0 0 0-1.64-.94l-.36-2.54A.5.5 0 0 0 13.88 2h-3.76a.5.5 0 0 0-.49.42l-.36 2.54c-.6.24-1.14.56-1.64.94l-2.39-.96a.5.5 0 0 0-.61.22L2.72 8.48a.5.5 0 0 0 .12.64l2.03 1.58c-.04.31-.06.62-.06.94s.02.63.06.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.12.21.37.3.61.22l2.39-.96c.5.39 1.04.71 1.64.94l.36 2.54c.04.24.25.42.49.42h3.76c.24 0 .45-.18.49-.42l.36-2.54c.6-.23 1.14-.55 1.64-.94l2.39.96c.24.08.49-.01.61-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58z M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/></svg>설정</button></div></div>
