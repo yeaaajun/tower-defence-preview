@@ -352,6 +352,17 @@ html[data-motion=reduce] *,html[data-motion=reduce] *::before,html[data-motion=r
   #game #inf h3{font-size:15px!important}
   #game #inf button{min-height:28px!important;padding:4px 6px!important;font-size:10px!important}
 }
+
+/* Fit the full mobile battle area to the available viewport and remove canvas side gutters. */
+@media (pointer:coarse) and (max-width:900px) and (orientation:landscape) and (max-height:650px){
+  #game{min-height:0!important}
+  #game .gm{flex:1 1 0!important;height:auto!important;min-height:0!important;max-height:none!important}
+  #game .cw{min-width:0!important;min-height:0!important;justify-content:center!important;align-items:stretch!important;overflow:hidden!important}
+  #game #cv{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;aspect-ratio:auto!important;object-fit:fill!important;margin:0!important}
+  #game #bar{min-height:0!important;max-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;padding-bottom:max(8px,env(safe-area-inset-bottom,0px))!important}
+  #game #bar>.card{flex:0 0 clamp(48px,11dvh,60px)!important;min-height:0!important}
+  #game #bar>.card img{width:clamp(24px,6.5dvh,32px)!important;height:clamp(24px,6.5dvh,32px)!important}
+}
 </style></head><body>
 <div id="menu" class="scr"><div id="season-banner" class="hide" role="status" aria-live="polite"></div><svg class="lg" viewBox="0 0 64 64"><path d="M6 56V22h9v6h7v-6h6v-8h8v8h6v6h7v-6h9v34Z" fill="#9fb0d0" stroke="#2b3550" stroke-width="3" stroke-linejoin="round"/><path d="M26 56V42a6 6 0 0 1 12 0v14Z" fill="#232a36"/><path d="M32 14V3l11 4-11 4" fill="#ff5a5a"/></svg><h1>타워 디펜스</h1><p class="chip"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#ffc233" stroke="#b4750a" stroke-width="2"/><path d="M12 7v10M9 10h6" stroke="#b4750a" stroke-width="2"/></svg>보유 코인 <b class="cn"></b></p><p class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l7 6-7 12L5 9z" fill="#b04dff" stroke="#5a1a99" stroke-width="1.5" stroke-linejoin="round"/></svg>젬 <b class="gn"></b></p>
 <div class="mgrid"><button class="mb1" onclick="openSetup()"><svg class="mi" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z" fill="currentColor" stroke="none"/></svg>게임 시작</button><button class="mb2" onclick="openShop()"><svg class="mi" viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.5a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 1.9-1.4L21 9H7"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg>상점</button><button class="mb3" onclick="openLoad()"><svg class="mi" viewBox="0 0 24 24"><path d="M5 7h14l1 14H4L5 7Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2M8 12h8"/></svg>로드아웃</button><button class="mb11" onclick="openSkins()"><svg class="mi" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.4-3.4 1.7 1.7 0 0 1 1.2-2.9H18a3 3 0 0 0 3-3c0-4.8-4-8.7-9-8.7Z"/><circle cx="7.5" cy="10" r="1" fill="currentColor"/><circle cx="11" cy="6.8" r="1" fill="currentColor"/><circle cx="16" cy="8" r="1" fill="currentColor"/></svg>스킨</button><button class="mb8" onclick="openAch()"><svg class="mi" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 13v5m-4 2h8"/></svg>도전과제</button><button class="mb7" onclick="openDex()"><svg class="mi" viewBox="0 0 24 24"><path d="M3.5 5.5A2.5 2.5 0 0 1 6 3h5.4v16H6a2.5 2.5 0 0 0-2.5 2.5v-16Z"/><path d="M20.5 5.5A2.5 2.5 0 0 0 18 3h-5.4v16H18a2.5 2.5 0 0 1 2.5 2.5v-16Z"/><path d="M6 7h3.2M6 10h3.2m5.6-3H18m-3.2 3H18"/></svg>도감</button><button class="mb6" onclick="openTree()"><svg class="mi" viewBox="0 0 24 24"><path d="M12 21V8m0 4-6-5m6 2 6-5M7 7l-2-4m2 4 4-2m6-3-1 5m1-5 4 1"/><circle cx="12" cy="6" r="2"/><circle cx="5" cy="3" r="1.5"/><circle cx="20" cy="4" r="1.5"/></svg>스킬 트리</button><button class="mb5" onclick="openSs()"><svg class="mi" viewBox="0 0 24 24"><path d="M20 4C11 4 5 7 5 14a6 6 0 0 0 6 6c7 0 9-7 9-16Z"/><path d="M4 21c3-6 7-9 12-12"/></svg>시즌</button><button class="mb9" onclick="openEnd()"><svg class="mi" viewBox="0 0 24 24"><path d="M12 3 21 8v8l-9 5-9-5V8l9-5Z"/><path d="m8 12 2.5 2.5L16 9"/></svg>심연 원정</button><button class="mb10" onclick="openChallenges()"><svg class="mi" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>도전 센터</button><button class="mb4" onclick="openSet()"><svg class="mi" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M19.14 12.94c.04-.31.06-.62.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.3 7.3 0 0 0-1.64-.94l-.36-2.54A.5.5 0 0 0 13.88 2h-3.76a.5.5 0 0 0-.49.42l-.36 2.54c-.6.24-1.14.56-1.64.94l-2.39-.96a.5.5 0 0 0-.61.22L2.72 8.48a.5.5 0 0 0 .12.64l2.03 1.58c-.04.31-.06.62-.06.94s.02.63.06.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.12.21.37.3.61.22l2.39-.96c.5.39 1.04.71 1.64.94l.36 2.54c.04.24.25.42.49.42h3.76c.24 0 .45-.18.49-.42l.36-2.54c.6-.23 1.14-.55 1.64-.94l2.39.96c.24.08.49-.01.61-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58z M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/></svg>설정</button></div></div>
@@ -778,8 +789,8 @@ const SAVE_KEY='td_save2',SAVE_BACKUP_KEY='td_save2_backup',SAVE_VERSION=3;
 const isSaveObject=x=>!!x&&typeof x==='object'&&!Array.isArray(x),asRecord=x=>isSaveObject(x)?x:{};
 const readStoredSave=key=>{try{const x=JSON.parse(localStorage.getItem(key));return isSaveObject(x)&&Number.isFinite(x.coin)&&Array.isArray(x.own)&&Array.isArray(x.lo)?x:null}catch(e){return null}};
 let loadedSave=readStoredSave(SAVE_KEY),restoredBackup=false;if(!loadedSave){loadedSave=readStoredSave(SAVE_BACKUP_KEY);restoredBackup=!!loadedSave}
-let SV={coin:150,best:{},skin:{},sk:{},set:{theme:'',boss:1},ss:{},clr:{},tr:{},sp:0,dx:{e:{},f:{}},st:{g:0,w:0,k:0,b:0,p:0,f:0,s:0,mw:0},ach:{},end:{best:0,by:{},claimed:{}},gem:0,own:['arrow'],lo:['arrow']};if(loadedSave)Object.assign(SV,loadedSave);SV.version=SAVE_VERSION;
-SV.set={theme:'',boss:1,...asRecord(SV.set)};SV.ss=asRecord(SV.ss);if(SV.ss.s2&&!SV.ss.s3){SV.ss.s3=SV.ss.s2;SV.ss.s2={xp:0,cl:[],v:2}};['best','skin','sk','ss','clr','tr','txp'].forEach(k=>SV[k]=asRecord(SV[k]));SV.dx=asRecord(SV.dx);SV.dx.e=asRecord(SV.dx.e);SV.dx.f=asRecord(SV.dx.f);SV.st={g:0,w:0,k:0,b:0,p:0,f:0,s:0,mw:0,...asRecord(SV.st)};SV.ach=asRecord(SV.ach);SV.secret=asRecord(SV.secret);SV.ultraReward=Number(SV.ultraReward)||0;SV.end={best:0,by:{},claimed:{},...asRecord(SV.end)};SV.end.by=asRecord(SV.end.by);SV.end.claimed=asRecord(SV.end.claimed);SV.own=[...new Set((Array.isArray(SV.own)?SV.own:[]).filter(id=>typeof id==='string'&&TD(id)))];if(!SV.own.length)SV.own=['arrow'];SV.lo=[...new Set((Array.isArray(SV.lo)?SV.lo:[]).filter(id=>typeof id==='string'&&SV.own.includes(id)))].slice(0,MAXSLOT);SV.coin=Math.max(0,Number(SV.coin)||0);SV.gem=Math.max(0,Number(SV.gem)||0);SV.sp=Math.max(0,Number(SV.sp)||0);
+let SV={coin:150,reverse:{wins:0,best:0,clears:{},milestones:{}},best:{},skin:{},sk:{},set:{theme:'',boss:1},ss:{},clr:{},tr:{},sp:0,dx:{e:{},f:{}},st:{g:0,w:0,k:0,b:0,p:0,f:0,s:0,mw:0},ach:{},end:{best:0,by:{},claimed:{}},gem:0,own:['arrow'],lo:['arrow']};if(loadedSave)Object.assign(SV,loadedSave);SV.version=SAVE_VERSION;
+SV.set={theme:'',boss:1,...asRecord(SV.set)};SV.ss=asRecord(SV.ss);if(SV.ss.s2&&!SV.ss.s3){SV.ss.s3=SV.ss.s2;SV.ss.s2={xp:0,cl:[],v:2}};['best','skin','sk','ss','clr','tr','txp'].forEach(k=>SV[k]=asRecord(SV[k]));SV.dx=asRecord(SV.dx);SV.dx.e=asRecord(SV.dx.e);SV.dx.f=asRecord(SV.dx.f);SV.st={g:0,w:0,k:0,b:0,p:0,f:0,s:0,mw:0,...asRecord(SV.st)};SV.ach=asRecord(SV.ach);SV.secret=asRecord(SV.secret);SV.reverse={wins:0,best:0,clears:{},milestones:{},...asRecord(SV.reverse)};SV.reverse.clears=asRecord(SV.reverse.clears);SV.reverse.milestones=asRecord(SV.reverse.milestones);SV.ultraReward=Number(SV.ultraReward)||0;SV.end={best:0,by:{},claimed:{},...asRecord(SV.end)};SV.end.by=asRecord(SV.end.by);SV.end.claimed=asRecord(SV.end.claimed);SV.own=[...new Set((Array.isArray(SV.own)?SV.own:[]).filter(id=>typeof id==='string'&&TD(id)))];if(!SV.own.length)SV.own=['arrow'];SV.lo=[...new Set((Array.isArray(SV.lo)?SV.lo:[]).filter(id=>typeof id==='string'&&SV.own.includes(id)))].slice(0,MAXSLOT);SV.coin=Math.max(0,Number(SV.coin)||0);SV.gem=Math.max(0,Number(SV.gem)||0);SV.sp=Math.max(0,Number(SV.sp)||0);
 if(restoredBackup){try{localStorage.setItem(SAVE_KEY,JSON.stringify(SV))}catch(e){}}
 const save=()=>{try{const prev=localStorage.getItem(SAVE_KEY);if(prev){try{const old=JSON.parse(prev);if(isSaveObject(old)&&Number.isFinite(old.coin)&&Array.isArray(old.own)&&Array.isArray(old.lo))localStorage.setItem(SAVE_BACKUP_KEY,prev)}catch(e){}}SV.version=SAVE_VERSION;localStorage.setItem(SAVE_KEY,JSON.stringify(SV));return true}catch(e){console.warn('진행 저장에 실패했습니다.',e);return false}};
 let skipExitSave=false;const resetProgress=()=>{skipExitSave=true;try{localStorage.removeItem(SAVE_KEY);localStorage.removeItem(SAVE_BACKUP_KEY)}catch(e){}location.reload()};const saveOnExit=()=>{if(!skipExitSave)save()};window.addEventListener('pagehide',saveOnExit);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveOnExit()});
@@ -969,7 +980,7 @@ RVC={slime:10,bat:12,rogue:24,knight:30,ghost:28,golem:35,shaman:40,troll:45,wyv
 RVK={slime:1,bat:1,rogue:1,knight:2,ghost:2,golem:3,shaman:2,troll:3,wyvern:3,wraith:4,warden:14,lich:14,boss:35},
 RVDECK=[['arrow','cannon','frost','tesla'],['gatling','poison','inferno','crossbow'],['revolver','rime','ember','spark'],['shotgun','hail','miasma','coil'],['archer','storm','bounty','echo']];
 function setMode(m){if(DIFFS[S.diff].ultra){S.inf=S.rv=S.mod=0;openSetup();return}const c=S.inf?1:S.rv?2:S.mod?3:0,n=c==m?0:m;S.inf=n==1;S.rv=n==2;S.mod=n==3;openSetup()}
-function rvInit(){const di=Math.min(G.d.di||0,6);G.lo=[];G.sel=-1;G.d.waves=9999;G.gold=90;G.life=G.d.life=60+di*30;G.rv={t:0,time:420,ic:0,ai:8,up:24,dk:RVDECK[Math.random()*RVDECK.length|0],di,tr:0,bank:720,seq:0};rvBuild(1);rvBuild(1)}
+function rvInit(){const di=Math.max(0,Math.min(6,S.diff|0));G.lo=[];G.sel=-1;G.d.waves=9999;G.gold=90;G.life=G.d.life=60+di*30;G.rv={t:0,time:420,ic:0,ai:8,up:24,dk:RVDECK[Math.random()*RVDECK.length|0],di,tr:0,bank:720,seq:0};rvBuild(1);rvBuild(1)}
 function rvBuild(free=0){const r=G.rv;if(!free&&G.tw.length>=10+r.di*3)return false;const ids=r.dk;let choices=[];for(let q=0;q<ids.length;q++){const ix=(r.seq+q)%ids.length,d=TD(ids[ix]);if(d&&(!d.cl||G.cl.size)){const cost=Math.max(70,Math.round(d.cost*.42));if(free||r.bank>=cost)choices.push({id:ids[ix],ix,d,cost})}}if(!choices.length)return false;
 // Prefer a tower that answers the current wave's biggest threat (air/hidden/armour), otherwise rotate the deck.
 const threats=G.en.filter(e=>e.hp>0),needAir=threats.some(e=>e.tr.air),needHidden=threats.some(e=>e.tr.hid),needArmor=threats.some(e=>(e.tr.armor||0)>=.3);choices.sort((a,b)=>{const score=x=>(needAir&&x.d.aa?5:0)+(needHidden&&x.d.hd?4:0)+(needArmor&&(x.d.fx.pierce||x.d.fx.dot)?2:0)+((x.ix-r.seq%ids.length+ids.length)%ids.length===0?1:0);return score(b)-score(a)});const pick=choices[0],def=pick.d,rng=def.range*C;
@@ -1399,6 +1410,138 @@ $('menu').style.backgroundImage=`url('${uri(mapSVG(MAPS[0]))}')`;
   buy=function(id){const before=SV.own.includes(id);originalBuy(id);if(!before&&SV.own.includes(id)){syncPreset();save();}};
   // Enable explicit named objectives next to each setup map and difficulty.
   const originalShowEnd=show;
+})();
+
+
+/* Give special maps and reverse mode their own visible long-term progression. */
+(function(){
+  const SPECIAL_GOALS = {
+    8:{n:'망령의 한기: 감속·결빙 타워 설치',test:g=>g.stats.ids.some(id=>{const f=TD(id).fx;return !!(f.slow||f.frz)})},
+    9:{n:'화산의 심장: 화상 또는 범위 타워 설치',test:g=>g.stats.ids.some(id=>{const f=TD(id).fx;return !!(f.dot||f.splash)})},
+    10:{n:'영원한 겨울: 기지 체력 70% 이상 유지',test:g=>g.life>=g.d.life*.7},
+    11:{n:'뇌전의 요새: 연쇄 또는 치명타 타워 설치',test:g=>g.stats.ids.some(id=>{const f=TD(id).fx;return !!(f.chain||f.crit)})}
+  };
+  SV.missions.specialClears=SV.missions.specialClears&&typeof SV.missions.specialClears==='object'?SV.missions.specialClears:{};
+  SV.missions.specialGoals=SV.missions.specialGoals&&typeof SV.missions.specialGoals==='object'?SV.missions.specialGoals:{};
+  SV.missions.specialMilestones=SV.missions.specialMilestones&&typeof SV.missions.specialMilestones==='object'?SV.missions.specialMilestones:{};
+
+  const baseOpenSetupV2=openSetup;
+  openSetup=function(){
+    baseOpenSetupV2();
+    const root=$('setup');
+    if(!root)return;
+
+    root.querySelectorAll('.card').forEach(card=>{
+      const map=MAPS.find(m=>card.innerText.includes(m.n));
+      if(!map||!map.sp)return;
+      const mi=MAPS.indexOf(map),goal=SPECIAL_GOALS[mi];
+      if(!goal)return;
+      const label=card.querySelector('.map-goal');
+      const text='특수 목표: '+goal.n+(SV.missions.specialGoals[mi]?' · 달성':'');
+      if(label)label.textContent=text;
+      else card.insertAdjacentHTML('beforeend','<small class="map-goal">'+text+'</small>');
+    });
+
+    if(S.tab===1){
+      const stages=DIFFS.map((d,i)=>d.sp?{d:d,i:i}:null).filter(Boolean);
+      const done=stages.filter(x=>SV.clr[x.i]).length;
+      const rows=stages.map(x=>'<span class="chip2">'+x.d.n+' · '+(SV.clr[x.i]?'돌파':'미돌파')+'</span>').join(' ');
+      const h=root.querySelector('h3');
+      if(h)h.insertAdjacentHTML('beforebegin',
+        '<div class="pn special-expedition" style="margin:8px 0;border-color:#b56bff">'+
+        '<b>특별 원정 · '+done+'/4개 전선 돌파</b>'+
+        '<p>각 전선에는 고유 지형 효과와 맵 목표가 있습니다. 첫 클리어 보너스는 코인 400개와 젬 4개, 맵 목표 보너스는 코인 350개와 젬 3개입니다.</p>'+
+        '<div class="row" style="gap:6px;margin:6px 0">'+rows+'</div>'+
+        '<small>누적 보너스: 2개 전선 돌파 시 코인 700개·젬 5개, 4개 전선 돌파 시 코인 1,500개·젬 10개</small></div>');
+    }
+
+    if(S.tab===0&&!DIFFS[S.diff].ultra){
+      const r=SV.reverse,done=Array.from({length:7},(_,i)=>r.clears[i]?1:0).reduce((a,b)=>a+b,0);
+      const next=[3,5,7].find(n=>done<n);
+      const bestName=r.best?DIFFS[r.best-1].n:'없음';
+      const h=Array.from(root.querySelectorAll('h3')).find(x=>x.textContent.includes('모드'));
+      if(h)h.insertAdjacentHTML('afterend',
+        '<div class="pn reverse-progress" style="margin:7px 0;border-color:#3fe0c5">'+
+        '<b>리버스 전장 기록 · 난이도별 '+done+'/7 격파</b>'+
+        '<p>누적 승리 '+(r.wins||0)+'회 · 최고 격파 난이도 '+bestName+'</p>'+
+        '<small>난이도를 높이면 AI의 기지 체력·증원 속도·방어 규모가 함께 증가합니다. 난이도별 첫 승리에는 추가 코인과 젬이 지급됩니다.</small>'+
+        '<p style="margin-bottom:0"><small>'+(next?'다음 단계 보상: '+next+'개 난이도 격파':'모든 난이도 격파 완료')+' · 3/5/7단계 보상 누적</small></p></div>');
+      const reverseButton=Array.from(root.querySelectorAll('button')).find(b=>{const x=b.querySelector('b');return x&&x.textContent.includes('리버스 모드')});
+      if(reverseButton){const small=reverseButton.querySelector('small');if(small)small.textContent='AI 기지 공격 · 선택 난이도에 따라 AI 강화 · 첫 승리 보상';}
+    }
+  };
+
+  const baseFinV2=fin;
+  fin=function(win){
+    const g=G,d=DIFFS[S.diff],mapIndex=S.map,alreadyCleared=!!SV.clr[S.diff];
+    baseFinV2(win);
+    if(!win||!g||!d||!d.sp||g.challenge)return;
+    const goal=SPECIAL_GOALS[mapIndex],messages=[];
+    let changed=false;
+
+    if(!alreadyCleared&&!SV.missions.specialClears[mapIndex]){
+      SV.missions.specialClears[mapIndex]=1;
+      SV.coin+=400;SV.gem=(SV.gem|0)+4;
+      messages.push('<p class="feature-result success">특별 원정 첫 돌파 보너스 · 코인 +400 · 젬 +4</p>');
+      changed=true;
+    }
+    if(goal&&!SV.missions.specialGoals[mapIndex]&&goal.test(g)){
+      SV.missions.specialGoals[mapIndex]=1;
+      SV.coin+=350;SV.gem=(SV.gem|0)+3;
+      messages.push('<p class="feature-result success">특수 목표 달성: '+goal.n+' · 코인 +350 · 젬 +3</p>');
+      changed=true;
+    }else if(goal&&!SV.missions.specialGoals[mapIndex]){
+      messages.push('<p class="feature-result">특수 목표 미달: '+goal.n+' · 다음 도전에서 달성할 수 있습니다.</p>');
+    }
+
+    const cleared=DIFFS.map((x,i)=>x.sp&&SV.clr[i]?1:0).reduce((a,b)=>a+b,0);
+    const milestones=[{n:2,c:700,g:5},{n:4,c:1500,g:10}];
+    milestones.forEach(m=>{
+      const key=String(m.n);
+      if(cleared>=m.n&&!SV.missions.specialMilestones[key]){
+        SV.missions.specialMilestones[key]=1;
+        SV.coin+=m.c;SV.gem=(SV.gem|0)+m.g;
+        messages.push('<p class="feature-result success">특별 원정 누적 보상 · '+m.n+'/4개 돌파 · 코인 +'+m.c+' · 젬 +'+m.g+'</p>');
+        changed=true;
+      }
+    });
+    if(changed)save();
+    const card=$('end').querySelector('.end-card');
+    if(card&&messages.length)card.insertAdjacentHTML('beforeend',messages.join(''));
+  };
+
+  const baseFinRvV2=finRv;
+  finRv=function(win){
+    const g=G,di=g&&g.rv?Math.max(0,Math.min(6,g.rv.di|0)):0;
+    baseFinRvV2(win);
+    if(!win||!g)return;
+    const r=SV.reverse;
+    r.wins=(r.wins|0)+1;
+    r.best=Math.max(r.best||0,di+1);
+    let bonusCoin=0,bonusGem=0;
+    const notes=[];
+    if(!r.clears[di]){
+      r.clears[di]=1;
+      const c=250+di*100,gem=2+Math.floor(di/2);
+      bonusCoin+=c;bonusGem+=gem;
+      notes.push('난이도 첫 격파 +'+c+' 코인 · 젬 +'+gem);
+    }
+    const count=Object.keys(r.clears).filter(k=>r.clears[k]).length;
+    [{n:3,c:500,g:4},{n:5,c:1000,g:8},{n:7,c:2000,g:15}].forEach(m=>{
+      const key=String(m.n);
+      if(count>=m.n&&!r.milestones[key]){
+        r.milestones[key]=1;bonusCoin+=m.c;bonusGem+=m.g;
+        notes.push(m.n+'개 난이도 격파 보너스 +'+m.c+' 코인 · 젬 +'+m.g);
+      }
+    });
+    if(bonusCoin)SV.coin+=bonusCoin;
+    if(bonusGem)SV.gem=(SV.gem|0)+bonusGem;
+    if(bonusCoin||bonusGem){
+      const p=$('end').querySelector('.end-card p');
+      if(p)p.insertAdjacentHTML('beforeend','<br><b>리버스 추가 보상</b><br>'+notes.join('<br>')+'<br>추가 합계: 코인 +'+bonusCoin+' · 젬 +'+bonusGem);
+      save();
+    }
+  };
 })();
 
 
