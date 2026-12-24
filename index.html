@@ -915,7 +915,7 @@ $('menu').style.backgroundImage=`url('${uri(mapSVG(MAPS[0]))}')`;
   window.openChallenges = function(){
     show('challenge');
     const list=allMissions();
-    $('challenge').innerHTML=`<div class="row"><button onclick="toMenu()">← 메뉴</button><h2 style="margin:0">도전 센터</h2></div><p>시나리오 도전은 계속 이용할 수 있고, 일일·주간 도전은 정해진 주기에 바뀝니다. 보상은 성공 시 자동 지급됩니다.</p><h3>시나리오 · 기간 도전</h3><div class="row" style="align-items:stretch">${list.map(m=>`<div class="pn" style="min-width:220px;max-width:360px;flex:1"><b>${m.n}</b><p><small>${m.d}</small></p><p>${m.desc}</p><p>보상 <b>${m.reward} 코인</b> · ${missionComplete(m)?'<b>완료</b>':'미완료'}</p><button class="pri" ${missionComplete(m)?'disabled':''} onclick="startChallenge('${m.id}')">${missionComplete(m)?'완료됨':'도전 시작'}</button></div>`).join('')}</div>`;
+    $('challenge').innerHTML=`<div class="row"><button onclick="toMenu()">← 메뉴</button><h2 style="margin:0">도전 센터</h2></div><p>시나리오 도전은 계속 이용할 수 있고, 일일·주간 도전은 정해진 주기에 바뀝니다. 보상은 성공 시 자동 지급됩니다.</p><h3>시나리오 · 기간 도전</h3><div class="row" style="align-items:stretch">${list.map(m=>`<div class="pn" style="min-width:220px;max-width:360px;flex:1"><b>${m.n}</b><p><small>${m.d}</small></p><p>${m.desc}</p><p>보상 <b>${m.reward} 코인</b>${m.scope==='daily'?' · 젬 2개':m.scope==='weekly'?' · 젬 5개':''} · ${missionComplete(m)?'<b>완료</b>':'미완료'}</p><button class="pri" ${missionComplete(m)?'disabled':''} onclick="startChallenge('${m.id}')">${missionComplete(m)?'완료됨':'도전 시작'}</button></div>`).join('')}</div>`;
   };
   window.startChallenge = function(id){
     const m=allMissions().find(x=>x.id===id); if(!m||missionComplete(m)) return;
